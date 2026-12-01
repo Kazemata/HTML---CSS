@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бао Бао — Наші напої</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="css/style1.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+        crossorigin="anonymous"></script>
+</head>
+
+<body class="body_our_food body_menu body_drinks">
+    <button class="chat-button"></button>
+    <header>
+        <img src="assets/images/logo.png" class="logo rotate-center" alt="Логотип Бао Бао">
+        <button type="button" class="rm-open-btn" id="rmOpenBtn">
+            ✨ Забронювати стіл
+        </button>
+
+        <!-- Модальне вікно -->
+        <dialog class="rm-modal" id="rmModal">
+            <div class="rm-modal__container">
+                <button type="button" class="rm-modal__close" id="rmCloseBtn" aria-label="Закрити">&times;</button>
+
+                <header class="rm-modal__header">
+                    <h2>Бронювання столика 🍽️</h2>
+                </header>
+
+                <form class="rm-form" id="rmBookingForm">
+                    <div class="rm-form__group">
+                        <label for="rmName">Ваше ім'я</label>
+                        <input type="text" id="rmName" name="name" placeholder="Олексій" required>
+                    </div>
+
+                    <div class="rm-form__row">
+                        <div class="rm-form__group">
+                            <label for="rmGuests">Кількість гостей</label>
+                            <input type="number" id="rmGuests" name="guests" min="1" max="12" value="2" required>
+                        </div>
+
+                        <div class="rm-form__group">
+                            <label for="rmTime">Час візиту</label>
+                            <input type="time" id="rmTime" name="time" required>
+                        </div>
+                    </div>
+
+                    <div class="rm-form__group">
+                        <label for="rmZone">Бажана зона</label>
+                        <select id="rmZone" name="zone">
+                            <option value="window">Біля вікна 🏙️</option>
+                            <option value="terrace">Літня тераса 🌿</option>
+                            <option value="hall">Основний зал 🎷</option>
+                            <option value="cozy">Затишний куток 🛋️</option>
+                        </select>
+                    </div>
+
+                    <!-- Інтерактивна фішка з бонусом -->
+                    <div class="rm-bonus-card">
+                        <div class="rm-bonus-card__info">
+                            <span class="rm-bonus-card__title">Ваш секретний бонус:</span>
+                            <span class="rm-bonus-card__value" id="rmBonusText">Натисніть кнопку поруч 🎁</span>
+                        </div>
+                        <button type="button" class="rm-bonus-card__btn" id="rmSpinBtn">Вибити бонус</button>
+                    </div>
+
+                    <button type="submit" class="rm-form__submit">Підтвердити бронювання</button>
+                </form>
+
+                <!-- Повідомлення про успіх (приховане за замовчуванням) -->
+                <div class="rm-success-msg" id="rmSuccessMsg" style="display: none;">
+                    <h3>Дякуємо! Стіл заброньовано 🎉</h3>
+                    <p>Чекаємо на вас! Секретний бонус зафіксовано за вашим номером.</p>
+                    <button type="button" class="rm-open-btn" id="rmSuccessCloseBtn">Чудово</button>
+                </div>
+            </div>
+        </dialog>
+        <div class="div1 slide-in-top">
+            <a href="index.html" class="href1">Головна</a>
+            <a href="index1.html" class="href1">Пропозиції</a>
+            <a href="our_food.html" class="href1 scale-in-center">Наша Їжа</a>
+            <a href="our_drinks.html" class="href1 scale-in-center">Наші напої</a>
+            <a href="About_us.html" class="href1 scale-in-center">Про Нас</a>
+            <a href="gift_card.html" class="href1 scale-in-center">Карточки</a>
+            <a href="deserts.html" class="href1 scale-in-center">Десерти</a>
+            <a href="trending.html" class="href1 scale-in-center">Трендові Вибори</a>
+        </div>
+    </header>
+
+    <main>
+        <p class="menu text-focus-in">Наші напої</p>
+
+        <div class="div2 drink-hero" data-aos="zoom-out-down">
+            <div class="div10">
+                <img src="assets/images/drinks.jpg" class="soup1 img-our-food img-our-drink" alt="Асортимент напоїв">
+            </div>
+
+        </div>
+
+        <div class="div2 block_our_food drink-intro" data-aos="zoom-out-down">
+            <h2 class="food">Наші напої</h2>
+            <!-- <p class="food2">Наші напої це є як Кола або Фанта і ще ми робим Молочні Коктелі і Каву або Чай.</p> -->
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane"
+                        type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Солодкі
+                        Напої</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane"
+                        type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Кава</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane"
+                        type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Чай</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab"
+                    tabindex="0">
+                    <p>Наші солодкі напої це Кола, Фанта, Молочний Коктель, та люба солодка водичка.</p>
+                </div>
+                <div class="tab-pane" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                    <p>Кава може бути чорна з молоком, або без молока.</p>
+                </div>
+                <div class="tab-pane" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
+                    <p>Так само для чаю може бути зелений, чорний, і ромашка.</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- <div class="div3" data-aos="zoom-out">
+            <div class="div11">
+                <img src="assets/images/chick.jpg" class="sushi1 swing-top-fwd" alt="">
+            </div>
+            <div>                
+                <p class="simka"></p>
+                <p class="simka1"></p>
+                <p class="simka2"></p>
+            </div>
+        </div> -->
+
+        <div class="box_drinks">
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-down">
+                <div>
+                    <img src="assets/images/milkshake.jpg" class="pasta1 swing-top-fwd" alt="Шоколадний молочний коктейль">
+                </div>
+                <div>
+                    <p class="simka nolik">Шоколадний коктель</p>
+                    <p class="menu-price">$6.00</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/Strawberry-Milkshake.jpg" class="bulton swing-top-fwd" alt="Полуничний молочний коктейль">
+                </div>
+                <div>
+                    <p class="simka nolik">Полуничний коктель</p>
+                    <p class="menu-price">$6.00</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/coke.avif" class="bulton swing-top-fwd" alt="Кола">
+                </div>
+                <div>
+                    <p class="simka nolik">Кола</p>
+                    <p class="menu-price">$3.00</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/sprite.webp" class="bulton swing-top-fwd" alt="Спрайт">
+                </div>
+                <div>
+                    <p class="simka nolik">Спрайт</p>
+                    <p class="menu-price">$3.00</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/fanta.avif" class="bulton swing-top-fwd" alt="Фанта">
+                </div>
+                <div>
+                    <p class="simka nolik">Фанта</p>
+                    <p class="menu-price">$3.00</p>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/rich.avif" class="bulton swing-top-fwd" alt="Мохіто">
+                </div>
+                <div>
+                    <p class="simka nolik">Мохито</p>
+                    <p class="menu-price">$5.50</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/пепсі.jpg" class="bulton swing-top-fwd" alt="Пепсі">
+                </div>
+                <div>
+                    <p class="simka nolik">Пепсі</p>
+                    <p class="menu-price">$3.25</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/сік.jpg" class="bulton swing-top-fwd" alt="Фруктовий сік">
+                </div>
+                <div>
+                    <p class="simka nolik">Сік</p>
+                    <p class="menu-price">$3.50</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/тархун.png" class="bulton swing-top-fwd" alt="Тархун">
+                </div>
+                <div>
+                    <p class="simka nolik">Тархун</p>
+                    <p class="menu-price">$3.75</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/borjomi.jpg" class="bulton swing-top-fwd" alt="Боржомі">
+                </div>
+                <div>
+                    <p class="simka nolik">Боржомі</p>
+                    <p class="menu-price">$4.00</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/pepper.webp" class="bulton swing-top-fwd" alt="Доктор Пеппер">
+                </div>
+                <div>
+                    <p class="simka nolik">Др Пеппер</p>
+                    <p class="menu-price">$3.25</p>
+                </div>
+            </div>
+
+
+
+            <div class="div3 drink_card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/deer.jpg" class="bulton swing-top-fwd" alt="Вода">
+                </div>
+                <div>
+                    <p class="simka nolik">Вода</p>
+                    <p class="menu-price">$2.50</p>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </main>
+    <footer>
+        <div class="div9">
+            <p class="p1">BAO BAO</p>
+            <p class="p1">929-512-8033</p>
+            <p class="p1">Адреса 211 Maple CT Alburtis PA 18011</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        if (window.AOS) {
+            AOS.init();
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaO BaO</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style1.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+        crossorigin="anonymous"></script>
+
+</head>
+
+<body class="body2">
+    <button class="chat-button"></button>
+    <header>
+        <!-- <div class="container"> -->
+        <img src="assets/images/logo.png" class="logo rotate-center" alt="">
+        <button type="button" class="rm-open-btn" id="rmOpenBtn">
+            ✨ Забронювати стіл
+        </button>
+
+        <!-- Модальне вікно -->
+        <dialog class="rm-modal" id="rmModal">
+            <div class="rm-modal__container">
+                <button type="button" class="rm-modal__close" id="rmCloseBtn" aria-label="Закрити">&times;</button>
+
+                <header class="rm-modal__header">
+                    <h2>Бронювання столика 🍽️</h2>
+                </header>
+
+                <form class="rm-form" id="rmBookingForm">
+                    <div class="rm-form__group">
+                        <label for="rmName">Ваше ім'я</label>
+                        <input type="text" id="rmName" name="name" placeholder="Олексій" required>
+                    </div>
+
+                    <div class="rm-form__row">
+                        <div class="rm-form__group">
+                            <label for="rmGuests">Кількість гостей</label>
+                            <input type="number" id="rmGuests" name="guests" min="1" max="12" value="2" required>
+                        </div>
+
+                        <div class="rm-form__group">
+                            <label for="rmTime">Час візиту</label>
+                            <input type="time" id="rmTime" name="time" required>
+                        </div>
+                    </div>
+
+                    <div class="rm-form__group">
+                        <label for="rmZone">Бажана зона</label>
+                        <select id="rmZone" name="zone">
+                            <option value="window">Біля вікна 🏙️</option>
+                            <option value="terrace">Літня тераса 🌿</option>
+                            <option value="hall">Основний зал 🎷</option>
+                            <option value="cozy">Затишний куток 🛋️</option>
+                        </select>
+                    </div>
+
+                    <!-- Інтерактивна фішка з бонусом -->
+                    <div class="rm-bonus-card">
+                        <div class="rm-bonus-card__info">
+                            <span class="rm-bonus-card__title">Ваш секретний бонус:</span>
+                            <span class="rm-bonus-card__value" id="rmBonusText">Натисніть кнопку поруч 🎁</span>
+                        </div>
+                        <button type="button" class="rm-bonus-card__btn" id="rmSpinBtn">Вибити бонус</button>
+                    </div>
+
+                    <button type="submit" class="rm-form__submit">Підтвердити бронювання</button>
+                </form>
+
+                <!-- Повідомлення про успіх (приховане за замовчуванням) -->
+                <div class="rm-success-msg" id="rmSuccessMsg" style="display: none;">
+                    <h3>Дякуємо! Стіл заброньовано 🎉</h3>
+                    <p>Чекаємо на вас! Секретний бонус зафіксовано за вашим номером.</p>
+                    <button type="button" class="rm-open-btn" id="rmSuccessCloseBtn">Чудово</button>
+                </div>
+            </div>
+        </dialog>
+        <div class="div1 slide-in-top">
+            <a href="index.html" class="href1 scale-in-center">Головна</a>
+            <a href="index1.html" class="href1 scale-in-center">Пропозиції</a>
+            <a href="our_food.html" class="href1 scale-in-center">Наша Їжа</a>
+            <a href="our_drinks.html" class="href1 scale-in-center">Наші напої</a>
+            <a href="About_us.html" class="href1 scale-in-center">Про Нас</a>
+            <a href="gift_card.html" class="href1 scale-in-center">Карточки</a>
+            <a href="deserts.html" class="href1 scale-in-center">Десерти</a>
+            <a href="trending.html" class="href1 scale-in-center">Трендові Вибори</a>
+        </div>
+        <!-- </div> -->
+    </header>
+    <main>
+        <section class="menu-highlights" aria-labelledby="menu-highlights-title">
+            <h2 id="menu-highlights-title">Спробуйте наші фаворити</h2>
+            <div class="menu-highlights__grid">
+                <article class="menu-highlight">
+                    <img src="assets/images/sushi.png" alt="Суші">
+                    <h3>Суші</h3>
+                    <p>Свіжий вибір для смачного обіду чи вечері.</p>
+                    <a href="our_food.html">Переглянути меню</a>
+                </article>
+                <article class="menu-highlight">
+                    <img src="assets/images/ramen.jpg" alt="Рамен із яйцем та зеленню">
+                    <h3>Рамен</h3>
+                    <p>Зігріваюча страва з насиченим смаком.</p>
+                    <a href="our_food.html">Переглянути меню</a>
+                </article>
+                <article class="menu-highlight">
+                    <img src="assets/images/burger.jpg" alt="Бургер">
+                    <h3>Бургер</h3>
+                    <p>Ситний фаворит, коли хочеться чогось особливого.</p>
+                    <a href="our_food.html">Переглянути меню</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="carousel-text-only">
+                <h2>Бізнес-ланч</h2>
+                <h2>Найкращі страви</h2>
+                <h2>Щасливі сім'ї</h2>
+            </div>
+        </section>
+
+        <section>
+            <div class="contains-inline">
+                <ol class="stepper sm:stepper-horizontal">
+                    <li class="stepper-item active"><span>Бронювання Столика</span></li>
+                    <li class="stepper-item active"><span>Приходимо в ресторан</span></li>
+                    <li class="stepper-item active"><span>Замовляєм Їжу та напої</span></li>
+                    <li class="stepper-item active"><span>Платимо Чек</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <h2 class="new">Новинки меню</h2>
+        <div class="youdie">
+            <div>
+                <img src="assets/images/egg.jpg" alt="Страва з яйцем та рисом" class="img1 flip-2-hor-top-1">
+                <a href="our_food.html" class="link rotate-center">Замовити</a>
+            </div>
+            <div>
+                <img src="assets/images/CHicken.jpg" alt="Куряча страва з гарніром" class="img1 flip-2-hor-top-1">
+                <a href="our_food.html" class="link rotate-center">Замовити</a>
+            </div>
+        </div>
+        <div class="div8"></div>
+        <h2 class="wrd tracking-in-expand">Популярні позиції</h2>
+        <div class="youdie">
+            <div data-aos="fade-up">
+                <img src="assets/images/rice.jpg" alt="Рис із куркою" class="img1 flip-2-hor-top-1" data-aos="fade-up">
+                <a href="our_food.html" class="link rotate-center">Замовити</a>
+            </div>
+            <div data-aos="flip-right">
+                <img src="assets/images/ramen.jpg" alt="Рамен із яйцем та зеленню" class="img1 flip-2-hor-top-1">
+                <a href="our_food.html" class="link rotate-center">Замовити</a>
+            </div>
+        </div>
+        <div class="youdie youlive">
+            <div>
+                <img data-aos="zoom-in" src="assets/images/pirogi.jpg" alt="Пироги" class="img1 flip-2-hor-top-1">
+                <a href="our_food.html" class="link rotate-center">Замовити</a>
+            </div>
+            <div>
+                <img data-aos="zoom-out-up" src="assets/images/meat.jpg" alt="М'ясна страва" class="img1 flip-2-hor-top-1">
+                <a href="our_food.html" class="link rotate-center">Замовити</a>
+            </div>
+        </div>
+
+
+
+        <!-- NEWC SECTION GALLERY -->
+
+
+
+        <section>
+            <div class="container carosel">
+
+
+                <h2>Одна з найулюбленіших страв</h2>
+                <div class="tabs">
+                    <div class="controls">
+                        <button data-id="pane-1" class="one">Перша страва</button>
+                        <button data-id="pane-2" class="one">Друга страва</button>
+                        <button data-id="pane-3" class="one">Третя страва</button>
+                    </div>
+
+                    <div id="pane-1" class="pane is-active">
+                        <img src="assets/images/bulon.png" width="300" alt="Том Ям із креветками">
+                        <p><b>1</b> - Зігріваюча миска супу Том Ям із креветками.</p>
+                    </div>
+                    <div id="pane-2" class="pane">
+                        <img src="assets/images/sushi.png" width="300" alt="Суші">
+                        <p><b>2</b> - Яскрава та смачна улюблена позиція меню.</p>
+                    </div>
+                    <div id="pane-3" class="pane">
+                        <img src="assets/images/pirogi.jpg" width="300" alt="Суп із пельменями">
+                        <p><b>3</b> - Зігріваюча миска супу з пельменями.</p>
+                    </div>
+                    <aside class="featured-recommendation">
+                        <img src="assets/images/sushi.png" alt="Свіжі суші">
+                        <div>
+                            <span>РЕКОМЕНДАЦІЯ ШЕФА</span>
+                            <h3>Спробуйте також суші</h3>
+                            <p>Ще один фаворит, який чудово доповнить ваш обід.</p>
+                            <a href="our_food.html">До меню їжі</a>
+                        </div>
+                    </aside>
+                </div>
+
+
+        </section>
+        <section>
+            <div class="container carosel">
+                <h2>Чому обирають нас?</h2>
+                <ul class="card-set">
+                    <li class="item">
+                        <h2 class="PA">Швидко та смачно 😋</h2>
+                        <p class="PA">У нашому ресторані ми готуємо швидко та смачно, тому приходьте у будь-який час.</p>
+                    </li>
+
+                    <li class="item">
+                        <h2 class="PA">Особливі інгредієнти 🍌</h2>
+                        <p class="PA">Ми використовуємо особливі інгредієнти, щоб наша їжа була смачною.</p>
+                    </li>
+
+                    <li class="item">
+                        <h2 class="PA">Швидка доставка 🚵</h2>
+                        <p class="PA">Ми намагаємося доставити вашу їжу якомога швидше.</p>
+                    </li>
+
+                    <li class="item">
+                        <h2 class="PA">Великий вибір страв 🍇</h2>
+                        <p class="PA">У ресторані є багато страв, які ви можете обрати та спробувати!</p>
+                    </li>
+
+                    <li class="item">
+                        <h2 class="PA">Оплата 💵</h2>
+                        <p class="PA">Ви можете оплатити рахунок після того, як поїсте.</p>
+                    </li>
+
+                    <li class="item">
+                        <h2 class="PA">Індивідуальний вибір 🪙</h2>
+                        <p class="PA">Ви можете взяти тарілку та самостійно вибрати їжу собі.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="box">
+                <div class="overlay">
+                    <p>-10% discount on Sundays and Fridays <code>good.burger</code></p>
+                    <img class="boom" src="assets/images/discount.webp" alt="Discount" width="120" height="120">
+                </div>
+            </div>
+            <div class="flip-gallery">
+                <div class="scene">
+                    <img class="box rotate-x flip-gallery__image" src="assets/images/burger.jpg" alt="Burger">
+                </div>
+
+                <div class="scene">
+                    <img class="box rotate-y flip-gallery__image" src="assets/images/burgers.jpg" alt="Burgers">
+                </div>
+
+                <div class="scene">
+                    <img class="box rotate-x flip-gallery__image" src="assets/images/burgerss.jpg" alt="More burgers">
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Поширені запитання</h2>
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Чи можна запитати про страви та чи даєте ви рекомендації?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>Гості можуть запитувати нас про їжу самостійно. Ми також можемо порадити найкращі страви нашого ресторану.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Чи можна приносити власні напої?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>Власні напої приносити не можна, і це не потрібно: у нас є великий вибір напоїв!</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Коли треба платити: на початку чи в кінці?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>Ви можете оплатити замовлення, коли будете готові. Це не має великого значення.</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="site-feature-section" aria-labelledby="specialsTitle">
+            <h2 id="specialsTitle">Сезонні пропозиції</h2>
+            <p>Спробуйте улюблені страви та напої цього тижня.</p>
+            <div class="feature-cards">
+                <article class="feature-card">
+                    <img src="assets/images/bulon.png" alt="Том Ям із креветками" loading="lazy">
+                    <h3>Том Ям тижня</h3>
+                    <p>Пікантний бульйон із креветками та овочами.</p>
+                    <a href="our_food.html">Переглянути меню</a>
+                </article>
+                <article class="feature-card">
+                    <img src="assets/images/Strawberry-Milkshake.jpg" alt="Полуничний молочний коктейль" loading="lazy">
+                    <h3>Полуничний коктейль</h3>
+                    <p>Солодкий сезонний напій для гарного настрою.</p>
+                    <a href="our_drinks.html">Переглянути напої</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="site-feature-section" aria-labelledby="galleryTitle">
+            <h2 id="galleryTitle">Галерея страв</h2>
+            <div class="restaurant-gallery">
+                <button type="button" class="gallery-image"><img src="assets/images/burger.jpg" alt="Бургер Бао Бао" loading="lazy"></button>
+                <button type="button" class="gallery-image"><img src="assets/images/ramen.jpg" alt="Рамен Бао Бао" loading="lazy"></button>
+                <button type="button" class="gallery-image"><img src="assets/images/rice.jpg" alt="Рис із м'ясом" loading="lazy"></button>
+                <button type="button" class="gallery-image"><img src="assets/images/Strawberry-Milkshake.jpg" alt="Полуничний коктейль" loading="lazy"></button>
+            </div>
+        </section>
+
+        <section class="site-feature-section reviews-section" aria-labelledby="reviewsTitle">
+            <h2 id="reviewsTitle">Відгуки гостей</h2>
+            <p>Поділіться враженнями — відгук збережеться у цьому браузері.</p>
+            <form id="reviewForm" class="review-form">
+                <label for="reviewName">Ваше ім'я</label>
+                <input id="reviewName" name="name" maxlength="60" required>
+                <label for="reviewRating">Оцінка</label>
+                <select id="reviewRating" name="rating" required>
+                    <option value="5">5 — чудово</option>
+                    <option value="4">4 — добре</option>
+                    <option value="3">3 — нормально</option>
+                    <option value="2">2 — погано</option>
+                    <option value="1">1 — дуже погано</option>
+                </select>
+                <label for="reviewText">Відгук</label>
+                <textarea id="reviewText" name="review" rows="3" maxlength="500" required></textarea>
+                <button type="submit" class="rm-open-btn">Залишити відгук</button>
+            </form>
+            <p id="reviewNotice" class="feature-notice" role="status"></p>
+            <div id="reviewList" class="review-list" aria-live="polite"></div>
+        </section>
+
+        <section class="site-feature-section" aria-labelledby="dailyPickTitle">
+            <h2 id="dailyPickTitle">Рекомендація дня</h2>
+            <article id="dailyPick" class="daily-pick" aria-live="polite"></article>
+        </section>
+
+        <section class="site-feature-section" aria-labelledby="quizTitle">
+            <h2 id="quizTitle">Допоможіть обрати</h2>
+            <form id="recommendationQuiz" class="review-form">
+                <label for="quizPreference">Що вам до вподоби?</label>
+                <select id="quizPreference" name="preference">
+                    <option value="warm">Тепла страва</option>
+                    <option value="sweet">Щось солодке</option>
+                    <option value="drink">Напій</option>
+                </select>
+                <button type="submit" class="rm-open-btn">Підібрати</button>
+            </form>
+            <p id="quizResult" class="feature-notice" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="site-feature-section" aria-labelledby="loyaltyTitle">
+            <h2 id="loyaltyTitle">Бонусна картка (демо)</h2>
+            <p><span id="loyaltyCount">0</span>/10 — <span class="loyalty-description">Ваші візити на цьому пристрої</span></p>
+            <div id="loyaltyStamps" class="loyalty-stamps" aria-hidden="true"></div>
+            <p class="loyalty-note">Кількість збережених візитів зберігається лише в цьому браузері.</p>
+            <button type="button" class="loyalty-add">Додати візит</button>
+            <button type="button" class="loyalty-reset">Скинути демо</button>
+        </section>
+
+        <section class="site-feature-section" aria-labelledby="faqTitle">
+            <h2 id="faqTitle">Поширені запитання</h2>
+            <details>
+                <summary>Чи підтверджується бронювання автоматично?</summary>
+                <p>Надішліть запит на бронювання, а потім зателефонуйте, щоб підтвердити його.</p>
+            </details>
+            <details>
+                <summary>Чи можна замовити їжу на сайті?</summary>
+                <p>Кошик допомагає підготувати список страв. Зателефонуйте ресторану, щоб підтвердити замовлення.</p>
+            </details>
+            <details>
+                <summary>Де можна побачити ціни?</summary>
+                <p>Ціни вказані на картках у розділах їжі, напоїв і десертів.</p>
+            </details>
+            <details>
+                <summary>Чи можна покладатися на позначки алергенів?</summary>
+                <p>Ні. Уточніть інгредієнти та можливі алергени у персоналу перед замовленням.</p>
+            </details>
+        </section>
+
+    </main>
+    <footer>
+        <div class="div9">
+            <p class="p1">BAO BAO</p>
+            <p class="p1">929-512-8033</p>
+            <p class="p1">Адреса 211 Maple CT Alburtis PA 18011</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        if (window.AOS) {
+            AOS.init();
+        }
+    </script>
+</body>
+
+</html>

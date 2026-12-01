@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бао Бао — Про нашу їжу</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="css/style1.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="body_our_food body_menu">
+    <button class="chat-button"></button>
+    <header>
+        <img src="assets/images/logo.png" class="logo rotate-center" alt="Логотип Бао Бао">
+        <button type="button" class="rm-open-btn" id="rmOpenBtn">
+  ✨ Забронювати стіл
+</button>
+
+<!-- Модальне вікно -->
+<dialog class="rm-modal" id="rmModal">
+  <div class="rm-modal__container">
+    <button type="button" class="rm-modal__close" id="rmCloseBtn" aria-label="Закрити">&times;</button>
+    
+    <header class="rm-modal__header">
+      <h2>Бронювання столика 🍽️</h2>
+    </header>
+
+    <form class="rm-form" id="rmBookingForm">
+      <div class="rm-form__group">
+        <label for="rmName">Ваше ім'я</label>
+        <input type="text" id="rmName" name="name" placeholder="Олексій" required>
+      </div>
+
+      <div class="rm-form__row">
+        <div class="rm-form__group">
+          <label for="rmGuests">Кількість гостей</label>
+          <input type="number" id="rmGuests" name="guests" min="1" max="12" value="2" required>
+        </div>
+
+        <div class="rm-form__group">
+          <label for="rmTime">Час візиту</label>
+          <input type="time" id="rmTime" name="time" required>
+        </div>
+      </div>
+
+      <div class="rm-form__group">
+        <label for="rmZone">Бажана зона</label>
+        <select id="rmZone" name="zone">
+          <option value="window">Біля вікна 🏙️</option>
+          <option value="terrace">Літня тераса 🌿</option>
+          <option value="hall">Основний зал 🎷</option>
+          <option value="cozy">Затишний куток 🛋️</option>
+        </select>
+      </div>
+
+      <!-- Інтерактивна фішка з бонусом -->
+      <div class="rm-bonus-card">
+        <div class="rm-bonus-card__info">
+          <span class="rm-bonus-card__title">Ваш секретний бонус:</span>
+          <span class="rm-bonus-card__value" id="rmBonusText">Натисніть кнопку поруч 🎁</span>
+        </div>
+        <button type="button" class="rm-bonus-card__btn" id="rmSpinBtn">Вибити бонус</button>
+      </div>
+
+      <button type="submit" class="rm-form__submit">Підтвердити бронювання</button>
+    </form>
+
+    <!-- Повідомлення про успіх (приховане за замовчуванням) -->
+    <div class="rm-success-msg" id="rmSuccessMsg" style="display: none;">
+      <h3>Дякуємо! Стіл заброньовано 🎉</h3>
+      <p>Чекаємо на вас! Секретний бонус зафіксовано за вашим номером.</p>
+      <button type="button" class="rm-open-btn" id="rmSuccessCloseBtn">Чудово</button>
+    </div>
+  </div>
+</dialog>
+        <div class="div1 slide-in-top">
+            <a href="index.html" class="href1">Головна</a>
+            <a href="index1.html" class="href1">Пропозиції</a>
+            <a href="our_food.html" class="href1 scale-in-center">Наша Їжа</a>
+            <a href="our_drinks.html" class="href1 scale-in-center">Наші напої</a>
+             <a href="About_us.html" class="href1 scale-in-center">Про Нас</a>
+             <a href="gift_card.html" class="href1 scale-in-center">Карточки</a>
+             <a href="deserts.html" class="href1 scale-in-center">Десерти</a>
+             <a href="trending.html" class="href1 scale-in-center">Трендові Вибори</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="div2 food-hero" data-aos="zoom-out-down">
+            <div class="div10">
+                <img src="assets/images/ash.jpg" class="soup1 img-our-food" alt="Інтер'єр ресторану Бао Бао">
+            </div>
+
+        </div>
+
+        <div class="div2 block_our_food food-intro" data-aos="zoom-out-down">
+            <h2 class="food">Наша Їжа</h2>
+            <p class="food2">Наша Їжа є дуже смачна і інгридіенти свіжі завжди з холодильника і готуєтся тоді коли ви замовляєте їжу.</p>
+
+        </div>
+
+
+
+        <!-- <div class="div3" data-aos="zoom-out">
+            <div class="div11">
+                <img src="assets/images/chick.jpg" class="sushi1 swing-top-fwd" alt="">
+            </div>
+            <div>                
+                <p class="simka"></p>
+                <p class="simka1"></p>
+                <p class="simka2"></p>
+            </div>
+        </div> -->
+
+        <div class="div3" data-aos="zoom-out-down">
+            <div>
+                <img src="assets/images/pasta.png" class="pasta1 swing-top-fwd" alt="Паста карбонара з беконом і куркою">
+            </div>
+            <div>
+                <p class="simka">Паста Карбонара тайською з беконом і куркою</p>
+                <p class="menu-price">$14.50</p>
+                <p class="simka1">Склад</p>
+                <p class="simka2">Паста, цибуля ріпчаста, цибуля зелена, печериці, бекон, куряче філе, тайський
+                    вершковий соус, яйце куряче, соус "Песто"</p>
+            </div>
+        </div>
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/bulon.png" class="bulton swing-top-fwd" alt="Том ям із креветками">
+            </div>
+            <div>
+                <p class="simka">Том Ям суп з креветками</p>
+                <p class="menu-price">$16.50</p>
+                <p class="simka1">Склад</p>
+                <p class="simka2">Королівські креветки, рисова локшина, кінза, томати черрі, печериці, креветкова паста
+                    "Том Ям", лемонграс, перець чилі, часник, кокосове молоко.</p>
+            </div>
+        </div>
+
+        
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/pasta.jpg" class="bulton swing-top-fwd" alt="Паста з овочами">
+            </div>
+            <div>
+                <p class="simka">Паста з овочами</p>
+                <p class="menu-price">$12.50</p>
+                <p class="simka1">Склад</p>
+                <p class="simka2">Спагеті, пенне або фузіллі, сезонні або улюблені овочі кабачки, баклажани, помідори, болгарський перець, моркву, цибулю, часник, олію або вершкове масло, а тако.</p>
+            </div>
+        </div>
+
+
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/lemon.jpg" class="bulton sigma" alt="Лимонна курка">
+            </div>
+            <div>
+                <p class="simka zero2">Лимонна Курка</p>
+                <p class="menu-price">$13.50</p>
+                <p class="simka1 zero1">Склад</p>
+                <p class="simka2 zero shoot">Тушку, філе або стегна, свіжі лимони сік та цедру, часник, оливкову або вершкову олію, а також трави і спеції.</p>
+            </div>
+        </div>
+
+
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/mac.webp" class="bulton swing-top-fwd" alt="Паста з тушкованими овочами">
+            </div>
+            <div>
+                <p class="simka">Паста з тушеними овочами</p>
+                <p class="menu-price">$12.50</p>
+                <p class="simka1">Склад</p>
+                <p class="simka2">Кабачки, баклажани, помідори, болгарський перець, моркву, цибулю, часник, олію або вершкове масло, а також спеції та зелень.</p>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/burger.jpg" class="bulton java" alt="Бургер із м'ясною котлетою та овочами">
+            </div>
+            <div>
+                <p class="simka ten">Бургер</p>
+                <p class="menu-price">$11.50</p>
+                <p class="simka1 ten1">Склад</p>
+                <p class="simka2 ten2 gun">М'якої булочки, смачної м'ясної котлети, свіжих овочів та соусу.</p>
+            </div>
+        </div>
+
+
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/овочі.jpg" class="bulton pvp" alt="Овочеве рагу">
+            </div>
+            <div>
+                <p class="simka eleven">Овочеве рагу</p>
+                <p class="menu-price">$10.50</p>
+                <p class="simka1 eleven1">Склад</p>
+                <p class="simka2 eleven2">Картоплю, кабачки або баклажани, солодкий перець, помідори, моркву, цибулю, олію, сіль та спеції.</p>
+            </div>
+        </div>
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/potato.webp" class="bulton potato" alt="Картопля з м'ясом">
+            </div>
+            <div>
+                <p class="simka mine">Картопля з м'ясом</p>
+                <p class="menu-price">$13.50</p>
+                <p class="simka1 mine1">Склад</p>
+                <p class="simka2 mine2">Свинину, курку або яловичину, овочі цибулю, моркву, олію чи масло, а також спеції за смаком.</p>
+            </div>
+        </div>
+
+
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/shrimp.jpg" class="bulton big" alt="Китайські креветки">
+            </div>
+            <div>
+                <p class="simka sword">Китайські Креветки</p>
+                <p class="menu-price">$15.50</p>
+                <p class="simka1 sword1">Склад</p>
+                <p class="simka2 sword2">Креветки, цибуля, зелень, соус, морква, м'ясо.</p>
+            </div>
+        </div>
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/суп.jpg" class="bulton ramen" alt="Рамен із локшиною та овочами">
+            </div>
+            <div>
+                <p class="simka">Рамен</p>
+                <p class="menu-price">$14.50</p>
+                <p class="simka1">Склад</p>
+                <p class="simka2">Бульйон курячий, свинячий або овочевий, концентровану заправку таре соєва, місо або сольна, пружну пшеничну локшину та різноманітні топінги м'ясо часю, мариноване яйце адзітама, зелена цибуля, водорості норі та бамбук.</p>
+            </div>
+        </div>
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/fish.jpeg" class="bulton fish" alt="Риба з імбиром та зеленою цибулею">
+            </div>
+            <div>
+                <p class="simka fish1">Риба</p>
+                <p class="menu-price">$18.50</p>
+                <p class="simka1 fish2">Склад</p>
+                <p class="simka2 fish3">Риба, імбир, зелена цибуля, соєвий соус, рослинyа олія, часник, сіль, трохи цукру, перець.</p>
+            </div>
+        </div>
+
+
+
+        <div class="div3" data-aos="zoom-out-left">
+            <div>
+                <img src="assets/images/meat_with_rice.jpg" class="bulton rice" alt="Рис із м'ясом">
+            </div>
+            <div>
+                <p class="simka">Рис з м'ясом</p>
+                <p class="menu-price">$13.50</p>
+                <p class="simka1">Склад</p>
+                <p class="simka2">Рис,свинина, курка або телятина, цибуля ріпчаста, морква, олія рослинна або вершкове масло для смаження сіль, чорний мелений перець .</p>
+            </div>
+        </div>
+
+
+
+
+    </main>
+    <footer>
+        <div class="div9">
+            <p class="p1">BAO BAO</p>
+            <p class="p1">929-512-8033</p>
+            <p class="p1">Адреса 211 Maple CT Alburtis PA 18011</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        if (window.AOS) {
+            AOS.init();
+        }
+    </script>
+   
+</body>
+
+</html>

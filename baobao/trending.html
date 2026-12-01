@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaO BaO</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="css/style1.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="body_our_food">
+    <button class="chat-button" aria-label="Чат"></button>
+    <header class="site-header">
+        <img src="assets/images/logo.png" class="logo rotate-center" alt="BaO BaO logo">
+
+        <nav class="main-nav slide-in-top" aria-label="Основна навігація">
+            <a href="index.html" class="href1">Головна</a>
+            <a href="index1.html" class="href1">Пропозиції</a>
+            <a href="our_food.html" class="href1">Наша Їжа</a>
+            <a href="our_drinks.html" class="href1">Наші напої</a>
+            <a href="About_us.html" class="href1">Про Нас</a>
+            <a href="gift_card.html" class="href1">Карточки</a>
+            <a href="deserts.html" class="href1">Десерти</a>
+            <a href="trending.html" class="href1 active">Трендові Вибори</a>
+        </nav>
+
+        <button type="button" class="rm-open-btn" id="rmOpenBtn">✨ Забронювати стіл</button>
+
+        <dialog class="rm-modal" id="rmModal">
+            <div class="rm-modal__container">
+                <button type="button" class="rm-modal__close" id="rmCloseBtn" aria-label="Закрити">&times;</button>
+
+                <header class="rm-modal__header">
+                    <h2>Бронювання столика 🍽️</h2>
+                </header>
+
+                <form class="rm-form" id="rmBookingForm">
+                    <div class="rm-form__group">
+                        <label for="rmName">Ваше ім'я</label>
+                        <input type="text" id="rmName" name="name" placeholder="Олексій" required>
+                    </div>
+
+                    <div class="rm-form__row">
+                        <div class="rm-form__group">
+                            <label for="rmGuests">Кількість гостей</label>
+                            <input type="number" id="rmGuests" name="guests" min="1" max="12" value="2" required>
+                        </div>
+
+                        <div class="rm-form__group">
+                            <label for="rmTime">Час візиту</label>
+                            <input type="time" id="rmTime" name="time" required>
+                        </div>
+                    </div>
+
+                    <div class="rm-form__group">
+                        <label for="rmZone">Бажана зона</label>
+                        <select id="rmZone" name="zone">
+                            <option value="window">Біля вікна 🏙️</option>
+                            <option value="terrace">Літня тераса 🌿</option>
+                            <option value="hall">Основний зал 🎷</option>
+                            <option value="cozy">Затишний куток 🛋️</option>
+                        </select>
+                    </div>
+
+                    <div class="rm-bonus-card">
+                        <div class="rm-bonus-card__info">
+                            <span class="rm-bonus-card__title">Ваш секретний бонус:</span>
+                            <span class="rm-bonus-card__value" id="rmBonusText">Натисніть кнопку поруч 🎁</span>
+                        </div>
+                        <button type="button" class="rm-bonus-card__btn" id="rmSpinBtn">Вибити бонус</button>
+                    </div>
+
+                    <button type="submit" class="rm-form__submit">Підтвердити бронювання</button>
+                </form>
+
+                <div class="rm-success-msg" id="rmSuccessMsg" style="display: none;">
+                    <h3>Дякуємо! Стіл заброньовано 🎉</h3>
+                    <p>Чекаємо на вас! Секретний бонус зафіксовано за вашим номером.</p>
+                    <button type="button" class="rm-open-btn" id="rmSuccessCloseBtn">Чудово</button>
+                </div>
+            </div>
+        </dialog>
+    </header>
+
+    <main class="trending-page">
+        <section class="trending-hero" data-aos="zoom-out-down">
+            <div class="trending-hero__image">
+                <img src="assets/images/tough.png" alt="Трендова страва">
+            </div>
+
+            <div class="trending-hero__text">
+                <p class="eyebrow">Трендові інгредієнти</p>
+                <h1>Наш Тренд.</h1>
+                <p>Наш Тренд є в наших стравах.</p>
+                <div class="hero-metrics" aria-label="Ключові переваги">
+                    <span>🔥 нові смаки</span>
+                    <span>🌿 сезонні інгредієнти</span>
+                    <span>✨ топ-популярні позиції</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="trend-section-head" aria-label="Розділ трендів">
+            <p class="section-label">Дивимось на тренд</p>
+            <h2>Найпопулярніші позиції місяця</h2>
+        </section>
+
+        <section class="feature-strip" aria-label="Переваги">
+            <div class="feature-item">
+                <span class="feature-icon">01</span>
+                <div>
+                    <strong>Сезонне меню</strong>
+                    <small>Оновлюємо щомісяця</small>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">02</span>
+                <div>
+                    <strong>Топ-вибір гостей</strong>
+                    <small>Рейтинг лідерів</small>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">03</span>
+                <div>
+                    <strong>Ідеальна подача</strong>
+                    <small>Для фото та настрою</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="trending-grid" aria-label="Трендові страви">
+            <article class="trend-card" data-aos="zoom-out-down">
+                <img src="assets/images/treading_food.png" alt="Паста">
+                <span>Паста</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/multi.jpg" alt="Мульти вибір">
+                <span>Мульти вибір</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/draw.jpeg" alt="Малюно Торт">
+                <span>Малюно Торт</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/sandwich.avif" alt="СушіБрод">
+                <span>СушіБрод</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/COOKIE.webp" alt="Шоколадна Булка">
+                <span>Шоколадна Булка</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/shavarma.jpg" alt="Шаурма">
+                <span>Шаурма</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/pudding.jpg" alt="Фраппе">
+                <span>Фраппе</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/tacos.jpg" alt="Такос">
+                <span>Такос</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/tomatos.jpg" alt="Потужні Помідори">
+                <span>Потужні Помідори</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/burgers.jpg" alt="Величезний Бургер">
+                <span>Величезний Бургер</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/Pineapple.jpg" alt="Жаренний Ананас">
+                <span>Жаренний Ананас</span>
+            </article>
+
+            <article class="trend-card" data-aos="zoom-out-left">
+                <img src="assets/images/Milkshakesss.webp" alt="Морозиво Шейк">
+                <span>Морозиво Шейк</span>
+            </article>
+        </section>
+
+        <section class="cta-banner" data-aos="fade-up">
+            <div>
+                <p class="section-label">Спробуйте зараз</p>
+                <h3>Забронюйте столик та скуштуйте те, що зараз у тренді.</h3>
+            </div>
+            <button type="button" class="rm-open-btn cta-btn" id="ctaOpenBtn">Забронювати</button>
+        </section>
+    </main>
+    <footer>
+        <div class="div9">
+            <p class="p1">BAO BAO</p>
+            <p class="p1">929-512-8033</p>
+            <p class="p1">Адреса 211 Maple CT Alburtis PA 18011</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+   
+</body>
+
+</html>

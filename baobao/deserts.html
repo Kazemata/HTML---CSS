@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaO BaO</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="css/style1.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="body_our_food body_menu body_desserts">
+    <button class="chat-button"></button>
+    <header>
+        <img src="assets/images/logo.png" class="logo rotate-center" alt="">
+        <button type="button" class="rm-open-btn" id="rmOpenBtn">
+  ✨ Забронювати стіл
+</button>
+
+<!-- Модальне вікно -->
+<dialog class="rm-modal" id="rmModal">
+  <div class="rm-modal__container">
+    <button type="button" class="rm-modal__close" id="rmCloseBtn" aria-label="Закрити">&times;</button>
+    
+    <header class="rm-modal__header">
+      <h2>Бронювання столика 🍽️</h2>
+    </header>
+
+    <form class="rm-form" id="rmBookingForm">
+      <div class="rm-form__group">
+        <label for="rmName">Ваше ім'я</label>
+        <input type="text" id="rmName" name="name" placeholder="Олексій" required>
+      </div>
+
+      <div class="rm-form__row">
+        <div class="rm-form__group">
+          <label for="rmGuests">Кількість гостей</label>
+          <input type="number" id="rmGuests" name="guests" min="1" max="12" value="2" required>
+        </div>
+
+        <div class="rm-form__group">
+          <label for="rmTime">Час візиту</label>
+          <input type="time" id="rmTime" name="time" required>
+        </div>
+      </div>
+
+      <div class="rm-form__group">
+        <label for="rmZone">Бажана зона</label>
+        <select id="rmZone" name="zone">
+          <option value="window">Біля вікна 🏙️</option>
+          <option value="terrace">Літня тераса 🌿</option>
+          <option value="hall">Основний зал 🎷</option>
+          <option value="cozy">Затишний куток 🛋️</option>
+        </select>
+      </div>
+
+      <!-- Інтерактивна фішка з бонусом -->
+      <div class="rm-bonus-card">
+        <div class="rm-bonus-card__info">
+          <span class="rm-bonus-card__title">Ваш секретний бонус:</span>
+          <span class="rm-bonus-card__value" id="rmBonusText">Натисніть кнопку поруч 🎁</span>
+        </div>
+        <button type="button" class="rm-bonus-card__btn" id="rmSpinBtn">Вибити бонус</button>
+      </div>
+
+      <button type="submit" class="rm-form__submit">Підтвердити бронювання</button>
+    </form>
+
+    <!-- Повідомлення про успіх (приховане за замовчуванням) -->
+    <div class="rm-success-msg" id="rmSuccessMsg" style="display: none;">
+      <h3>Дякуємо! Стіл заброньовано 🎉</h3>
+      <p>Чекаємо на вас! Секретний бонус зафіксовано за вашим номером.</p>
+      <button type="button" class="rm-open-btn" id="rmSuccessCloseBtn">Чудово</button>
+    </div>
+  </div>
+</dialog>
+        <div class="div1 slide-in-top">
+            <a href="index.html" class="href1">Головна</a>
+            <a href="index1.html" class="href1">Пропозиції</a>
+            <a href="our_food.html" class="href1 scale-in-center">Наша Їжа</a>
+            <a href="our_drinks.html" class="href1 scale-in-center">Наші напої</a>
+            <a href="About_us.html" class="href1 scale-in-center">Про Нас</a>
+            <a href="gift_card.html" class="href1 scale-in-center">Карточки</a>
+            <a href="deserts.html" class="href1 scale-in-center">Десерти</a>
+            <a href="trending.html" class="href1 scale-in-center">Трендові Вибори</a>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="div2 dessert-hero" data-aos="zoom-out-down">
+            <div class="div10">
+                <img src="assets/images/desserts.png" class="soup1 img-our-food img-our-drink" alt="Асортимент десертів">
+            </div>
+
+        </div>
+
+        <div class="div2 block_our_food food-intro dessert-intro" data-aos="zoom-out-down">
+            <h2 class="food">Наші десерти</h2>
+            <p class="food2">Їх багато і ще дуже смачні.</p>
+
+        </div>
+
+
+
+        <!-- <div class="div3" data-aos="zoom-out">
+            <div class="div11">
+                <img src="assets/images/chick.jpg" class="sushi1 swing-top-fwd" alt="">
+            </div>
+            <div>                
+                <p class="simka"></p>
+                <p class="simka1"></p>
+                <p class="simka2"></p>
+            </div>
+        </div> -->
+
+        <div class="box_drinks dessert-grid">
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-down">
+                <div>
+                    <img src="assets/images/oreo.jpg" class="pasta1 swing-top-fwd" alt="Капкейк з печивом Орео">
+                </div>
+                <div>
+                    <p class="simka nolik">Орео Капкейк</p>
+                    <p class="menu-price">$4.50</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/ice.jpg" class="bulton swing-top-fwd" alt="Морозиво">
+                </div>
+                <div>
+                    <p class="simka nolik">Морозиво</p>
+                    <p class="menu-price">$4.00</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/cheese.jpg" class="bulton swing-top-fwd" alt="Чізкейк">
+                </div>
+                <div>
+                    <p class="simka nolik">Чіз Кейк</p>
+                    <p class="menu-price">$7.00</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/cupkake.jpg" class="bulton swing-top-fwd" alt="Капкейк">
+                </div>
+                <div>
+                    <p class="simka nolik">Капкейк</p>
+                    <p class="menu-price">$3.75</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/gummy.jpg" class="bulton swing-top-fwd" alt="Желейні цукерки">
+                </div>
+                <div>
+                    <p class="simka nolik">Желейки</p>
+                    <p class="menu-price">$4.00</p>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/chocolate.jpg" class="bulton swing-top-fwd" alt="Шоколад">
+                </div>
+                <div>
+                    <p class="simka nolik">Шоколад</p>
+                    <p class="menu-price">$3.25</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/Nutella.jpg" class="bulton swing-top-fwd" alt="Десерт із шоколадною пастою">
+                </div>
+                <div>
+                    <p class="simka nolik">Нутела</p>
+                    <p class="menu-price">$5.00</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/cookies.webp" class="bulton swing-top-fwd" alt="Печиво">
+                </div>
+                <div>
+                    <p class="simka nolik">Печення</p>
+                    <p class="menu-price">$3.50</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/milkshakes.jpeg" class="bulton swing-top-fwd" alt="Молочний коктейль">
+                </div>
+                <div>
+                    <p class="simka nolik">Молочний Коктель</p>
+                    <p class="menu-price">$6.00</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/Banana.jpg" class="bulton swing-top-fwd" alt="Банановий спліт">
+                </div>
+                <div>
+                    <p class="simka nolik">Банана Спліт</p>
+                    <p class="menu-price">$7.50</p>
+                </div>
+            </div>
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/Pancakes.jpg" class="bulton swing-top-fwd" alt="Панкейки">
+                </div>
+                <div>
+                    <p class="simka nolik">Панкейки</p>
+                    <p class="menu-price">$6.50</p>
+                </div>
+            </div>
+
+
+
+            <div class="div3 drink_card dessert-card" data-aos="zoom-out-left">
+                <div>
+                    <img src="assets/images/cake.jpeg" class="bulton swing-top-fwd" alt="Домашній пиріг">
+                </div>
+                <div>
+                    <p class="simka nolik">Пляцок</p>
+                    <p class="menu-price">$8.00</p>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </main>
+    <footer>
+        <div class="div9">
+            <p class="p1">BAO BAO</p>
+            <p class="p1">929-512-8033</p>
+            <p class="p1">Адреса 211 Maple CT Alburtis PA 18011</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>

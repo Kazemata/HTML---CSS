@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaO BaO</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="css/style1.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="body_our_food">
+    <button class="chat-button"></button>
+    <header>
+        <img src="assets/images/logo.png" class="logo rotate-center" alt="">
+        <button type="button" class="rm-open-btn" id="rmOpenBtn">
+  ✨ Забронювати стіл
+</button>
+
+<!-- Модальне вікно -->
+<dialog class="rm-modal" id="rmModal">
+  <div class="rm-modal__container">
+    <button type="button" class="rm-modal__close" id="rmCloseBtn" aria-label="Закрити">&times;</button>
+    
+    <header class="rm-modal__header">
+      <h2>Бронювання столика 🍽️</h2>
+    </header>
+
+    <form class="rm-form" id="rmBookingForm">
+      <div class="rm-form__group">
+        <label for="rmName">Ваше ім'я</label>
+        <input type="text" id="rmName" name="name" placeholder="Олексій" required>
+      </div>
+
+      <div class="rm-form__row">
+        <div class="rm-form__group">
+          <label for="rmGuests">Кількість гостей</label>
+          <input type="number" id="rmGuests" name="guests" min="1" max="12" value="2" required>
+        </div>
+
+        <div class="rm-form__group">
+          <label for="rmTime">Час візиту</label>
+          <input type="time" id="rmTime" name="time" required>
+        </div>
+      </div>
+
+      <div class="rm-form__group">
+        <label for="rmZone">Бажана зона</label>
+        <select id="rmZone" name="zone">
+          <option value="window">Біля вікна 🏙️</option>
+          <option value="terrace">Літня тераса 🌿</option>
+          <option value="hall">Основний зал 🎷</option>
+          <option value="cozy">Затишний куток 🛋️</option>
+        </select>
+      </div>
+
+      <!-- Інтерактивна фішка з бонусом -->
+      <div class="rm-bonus-card">
+        <div class="rm-bonus-card__info">
+          <span class="rm-bonus-card__title">Ваш секретний бонус:</span>
+          <span class="rm-bonus-card__value" id="rmBonusText">Натисніть кнопку поруч 🎁</span>
+        </div>
+        <button type="button" class="rm-bonus-card__btn" id="rmSpinBtn">Вибити бонус</button>
+      </div>
+
+      <button type="submit" class="rm-form__submit">Підтвердити бронювання</button>
+    </form>
+
+    <!-- Повідомлення про успіх (приховане за замовчуванням) -->
+    <div class="rm-success-msg" id="rmSuccessMsg" style="display: none;">
+      <h3>Дякуємо! Стіл заброньовано 🎉</h3>
+      <p>Чекаємо на вас! Секретний бонус зафіксовано за вашим номером.</p>
+      <button type="button" class="rm-open-btn" id="rmSuccessCloseBtn">Чудово</button>
+    </div>
+  </div>
+</dialog>
+        <div class="div1 slide-in-top">
+            <a href="index.html" class="href1">Головна</a>
+            <a href="index1.html" class="href1">Пропозиції</a>
+            <a href="our_food.html" class="href1 scale-in-center">Наша Їжа</a>
+            <a href="our_drinks.html" class="href1 scale-in-center">Наші напої</a>
+            <a href="About_us.html" class="href1 scale-in-center">Про Нас</a>
+            <a href="gift_card.html" class="href1 scale-in-center">Карточки</a>
+            <a href="deserts.html" class="href1 scale-in-center">Десерти</a>
+            <a href="trending.html" class="href1 scale-in-center">Трендові Вибори</a>
+        </div>
+    </header>
+
+    <main class="gift-page">
+        <section class="gift-hero">
+            <h1 class="gift-title text-focus-in">Подарункові Картки</h1>
+
+            <div class="gift-showcase" aria-label="Featured gift cards">
+                <div class="showcase-card card-green">
+                    <span class="card-word">gift</span>
+                    <span class="card-sub">card</span>
+                    <span class="card-value">50 $</span>
+                </div>
+                <div class="showcase-card card-red">
+                    <span class="card-word">gift</span>
+                    <span class="card-sub">card</span>
+                    <span class="card-value">100 $</span>
+                </div>
+                <div class="showcase-card card-blue">
+                    <span class="card-word">gift</span>
+                    <span class="card-sub">card</span>
+                    <span class="card-value">150 $</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="gift-feature" data-aos="zoom-out-down">
+            <h2>Подарункові Картки.</h2>
+            <p>Раз на тиждень ми робим розіграш на ці карточки.</p>
+        </section>
+
+        <section class="gift-grid">
+            <article class="gift-item" data-aos="zoom-out-down">
+                <div class="gift-image-frame">
+                    <img src="assets/images/food.webp" alt="Картка Їжі 150$">
+                </div>
+                <p class="gift-caption">Картка Їжі 150$</p>
+            </article>
+
+            <article class="gift-item" data-aos="zoom-out-left">
+                <div class="gift-image-frame">
+                    <img src="assets/images/drink.webp" alt="Картка Напоїв 100$">
+                </div>
+                <p class="gift-caption">Картка Напоїв 100$</p>
+            </article>
+
+            <article class="gift-item" data-aos="zoom-out-left">
+                <div class="gift-image-frame">
+                    <img src="assets/images/desert.jpg" alt="Картка Десертів 75$">
+                </div>
+                <p class="gift-caption">Картка Десертів 75$</p>
+            </article>
+
+            <article class="gift-item" data-aos="zoom-out-left">
+                <div class="gift-image-frame">
+                    <img src="assets/images/grimace.jpeg" alt="Картка Молочних Коктелів 50$">
+                </div>
+                <p class="gift-caption">Картка Молочних Коктелів 50$</p>
+            </article>
+        </section>
+    </main>
+    <footer>
+        <div class="div9">
+            <p class="p1">BAO BAO</p>
+            <p class="p1">929-512-8033</p>
+            <p class="p1">Адреса 211 Maple CT Alburtis PA 18011</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        if (window.AOS) {
+            AOS.init();
+        }
+    </script>
+    
+</body>
+
+</html>
